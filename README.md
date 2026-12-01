@@ -69,3 +69,24 @@ js/data.js                   empty DB object, filled by db.js
 js/shell.js                  sidebar, role picker, reset button
 js/app.js, js/crud.js        page logic
 ```
+
+## Running the Database Test Queries
+
+The test_queries.sql file contains five SQL queries that
+test the functionality of the LSU-VET database.
+
+Open a terminal in the main project directory and run:
+
+```bash
+sqlite3 -readonly -header -column vet.db < test_queries.sql
+```
+
+The expected results are:
+
+1. Pets and owners: 20 records.
+2. Completed appointments: 11 records.
+3. Prescribed and administered medications: 6 records.
+4. Outstanding invoices: 9 records with correct balances.
+5. Veterinarian statistics: 3 records.
+
+All queries are read-only and do not modify the database.
